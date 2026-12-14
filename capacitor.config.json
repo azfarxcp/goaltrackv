@@ -1,0 +1,13 @@
+{
+  "appId": "com.vrate.goaltrack",
+  "appName": "GoalTrack",
+  "webDir": "dist",
+  "backgroundColor": "#000000",
+  "android": { "allowMixedContent": false },
+  "plugins": {
+    "SplashScreen": { "launchShowDuration": 1200, "backgroundColor": "#000000", "showSpinner": false },
+    "StatusBar": { "style": "DARK", "backgroundColor": "#8B0000" },
+    "LocalNotifications": { "smallIcon": "ic_stat_goaltrack", "iconColor": "#8B0000" },
+    "FirebaseAuthentication": { "skipNativeAuth": true, "providers": ["google.com"] }
+  }
+}

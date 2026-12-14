@@ -1,0 +1,75 @@
+{
+  "name": "goaltrack",
+  "version": "1.6.1",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "vapid": "web-push generate-vapid-keys",
+    "cap:sync": "vite build && cap sync",
+    "android:open": "npm run cap:sync && cap open android",
+    "ios:open": "npm run cap:sync && cap open ios",
+    "desktop": "vite build && electron .",
+    "desktop:win": "vite build && electron-builder --win nsis portable --x64"
+  },
+  "dependencies": {
+    "@capacitor-firebase/authentication": "^7.5.0",
+    "@capacitor/app": "^7.1.2",
+    "@capacitor/core": "^7.6.11",
+    "@capacitor/local-notifications": "^7.0.7",
+    "@capacitor/splash-screen": "^7.0.5",
+    "@capacitor/status-bar": "^7.0.6",
+    "firebase": "^11.10.0",
+    "firebase-admin": "^12.7.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^7.6.11",
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^7.6.11",
+    "@capacitor/ios": "^7.6.11",
+    "@vitejs/plugin-react": "^4.0.0",
+    "electron": "^33.4.11",
+    "electron-builder": "^25.1.8",
+    "vite": "^4.4.0"
+  },
+  "main": "electron/main.cjs",
+  "description": "GoalTrack — dashboard produktivitas",
+  "author": "Vrate",
+  "build": {
+    "appId": "com.vrate.goaltrack",
+    "productName": "GoalTrack",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**",
+      "electron/**",
+      "build/icon.png",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "icon": "build/icon.png",
+      "signAndEditExecutable": false,
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "GoalTrack"
+    },
+    "artifactName": "GoalTrack-${version}-Setup.${ext}",
+    "portable": {
+      "artifactName": "GoalTrack-${version}-Portable.${ext}"
+    }
+  }
+}

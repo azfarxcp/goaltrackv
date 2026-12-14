@@ -1,0 +1,59 @@
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+
+[build]
+  command = "npm install && npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "20"
+  # Kunci web Firebase memang publik dan pasti ada di hasil build; matikan deteksi pintar agar build tidak digagalkan.
+  SECRETS_SCAN_SMART_DETECTION_ENABLED = "false"
+  # Config web Firebase memang publik (diamankan oleh Firestore Rules).
+  # Tanpa ini, secrets scanning Netlify menggagalkan build karena nilainya muncul di hasil build.
+  SECRETS_SCAN_OMIT_KEYS = "VITE_VAPID_PUBLIC_KEY,VITE_FIREBASE_API_KEY,VITE_FIREBASE_AUTH_DOMAIN,VITE_FIREBASE_PROJECT_ID,VITE_FIREBASE_APP_ID,VITE_FIREBASE_STORAGE_BUCKET,VITE_FIREBASE_MESSAGING_SENDER_ID"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Cache-Control = "public, max-age=31536000, immutable"
+
+[[headers]]
+  for = "/index.html"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Service worker (notifikasi) harus selalu diperiksa ulang, jangan di-cache permanen
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+    Service-Worker-Allowed = "/"
+
+# manifest harus selalu segar
+[[headers]]
+  for = "/manifest.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# Ikon: boleh di-cache lama
+[[headers]]
+  for = "/icons/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+
+[[headers]]
+  for = "/favicon.ico"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"
+
+# ── Server notifikasi push (Netlify Functions) ──────────────────────────────
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  # dikirim apa adanya dari node_modules (lebih stabil untuk firebase-admin)
+  external_node_modules = ["firebase-admin", "web-push"]
